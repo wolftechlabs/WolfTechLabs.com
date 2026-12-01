@@ -332,6 +332,7 @@
         a.equip-btn:hover { border-color: var(--highlight); color: #ffffff; box-shadow: 0 0 10px var(--wolf-glow); }
         .equip-btn.plain { cursor: default; color: var(--text-color); border-color: transparent; background: transparent; }
         .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+        .form-msg.ai-ok { border-left-color: #22c55e; background: rgba(34, 197, 94, 0.14); }
         .affiliate-note { font-size: 0.8rem; opacity: 0.75; margin-top: 8px; letter-spacing: 0.02em; }
         .swatch-chip { position: relative; }
         .swatch-ribbon.labeled { gap: 8px 26px; padding-bottom: 20px; }
@@ -963,6 +964,99 @@
                 <a class="support-btn" href="https://www.patreon.com/c/WolfTechLabs" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span>Support us on Patreon<span class="sr-only"> (opens in a new tab)</span></span></a>
             </div>
         </div>
+        </div>
+    </section>
+
+    <section class="home-section" id="app-ideas">
+        <h2>APP IDEAS</h2>
+        <div class="card">
+            <div class="card-header"><h3>TELL US YOUR APP IDEA</h3></div>
+            <p class="art-text" style="margin-bottom:18px;">Have an idea for a game, a tool or an app? Tell us what you have in mind and we will email you back.</p>
+            <form id="app-form" onsubmit="submitAppIdea(event)">
+                <div class="input-grid">
+                    <div class="field-group">
+                        <label class="field-label" for="ai-name">YOUR FULL NAME</label>
+                        <input type="text" id="ai-name" class="custom-input" placeholder="Your Name" required maxlength="80" autocomplete="name">
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="ai-email">CONTACT EMAIL</label>
+                        <input type="email" id="ai-email" class="custom-input" placeholder="you@example.com" required maxlength="120" pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}" title="Please enter a full email address, like you@example.com" autocomplete="email">
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="ai-kind">WHAT KIND OF APP?</label>
+                        <select id="ai-kind" class="custom-select">
+                            <option>Not sure yet</option>
+                            <option>Game</option>
+                            <option>Tool or program for a task</option>
+                            <option>Website or web app</option>
+                            <option>Phone app</option>
+                            <option>App for my business or shop</option>
+                            <option>Something else</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="ai-who">WHO WILL USE IT?</label>
+                        <select id="ai-who" class="custom-select">
+                            <option>Not sure yet</option>
+                            <option>Just me</option>
+                            <option>My customers or clients</option>
+                            <option>My team or family</option>
+                            <option>The public</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="ai-where">WHERE SHOULD IT RUN?</label>
+                        <select id="ai-where" class="custom-select">
+                            <option>Not sure yet</option>
+                            <option>Phone</option>
+                            <option>Computer</option>
+                            <option>Web browser</option>
+                            <option>Phone and computer</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="ai-stage">HOW FAR ALONG IS IT?</label>
+                        <select id="ai-stage" class="custom-select">
+                            <option>Just an idea so far</option>
+                            <option>I have notes or sketches</option>
+                            <option>I have an app that needs changes</option>
+                        </select>
+                    </div>
+                    <div class="field-group" style="grid-column: 1 / -1;">
+                        <label class="field-label" for="ai-notes">WHAT SHOULD IT DO?</label>
+                        <textarea id="ai-notes" class="custom-textarea" rows="4" maxlength="2000" required placeholder="Describe it in your own words. Short is fine."></textarea>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="ai-budget">ROUGH BUDGET (OPTIONAL)</label>
+                        <select id="ai-budget" class="custom-select">
+                            <option>Not sure yet</option>
+                            <option>Small, simple app: about $100 and up</option>
+                            <option>Medium app: custom quote</option>
+                            <option>Big app or game: custom quote and contract</option>
+                        </select>
+                        <div class="file-hint">Bigger apps and games that earn money are priced by quote and covered by a written contract.</div>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="ai-when">WHEN DO YOU NEED IT?</label>
+                        <select id="ai-when" class="custom-select">
+                            <option>No rush</option>
+                            <option>Within a month</option>
+                            <option>In 1 to 3 months</option>
+                            <option>A set date (I will put it in the notes)</option>
+                        </select>
+                    </div>
+                    <div class="field-group" style="grid-column: 1 / -1;">
+                        <label class="field-label" for="ai-file">SKETCH OR PICTURE (OPTIONAL)</label>
+                        <input type="file" id="ai-file" class="custom-input" accept="image/*,.svg,.png,.jpg,.jpeg,.webp,.heic,.heif" aria-describedby="ai-file-hint">
+                        <div class="file-hint" id="ai-file-hint">A photo, screenshot or sketch (JPG, PNG, WEBP, HEIC or SVG), up to 30 MB.</div>
+                    </div>
+                </div>
+                <input type="checkbox" id="ai-botcheck" style="display:none" tabindex="-1">
+                <div id="ai-msg" class="form-msg" role="alert"></div>
+                <div id="ai-done" class="form-msg ai-ok" role="status" aria-live="polite"></div>
+                <button type="submit" id="ai-submit" class="btn btn-submit">SEND MY APP IDEA →</button>
+                <p class="privacy-note" style="margin:12px 0 0;font-size:0.8rem;line-height:1.4;opacity:0.75;text-align:center;">We use your name, email, idea details and any picture only to reply to you. They go to our private Google account and are never sold.</p>
+            </form>
         </div>
     </section>
 
@@ -1992,6 +2086,71 @@ ${notes}
                 if (el.id === 'confirmation-modal' || el.tagName === 'SCRIPT') return;
                 if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert');
             });
+        }
+
+        /* APP IDEAS: a small separate form. Sends to the same receiver as the main form so the same Gmail filters catch it. */
+        let aiBusy = false;
+        function aiShow(id, text) { const m = document.getElementById(id); m.textContent = text; m.style.display = text ? 'block' : 'none'; }
+        async function submitAppIdea(e) {
+            e.preventDefault();
+            aiShow('ai-msg', ''); aiShow('ai-done', '');
+            if (document.getElementById('ai-botcheck').checked || aiBusy) return;
+            const name = document.getElementById('ai-name').value.replace(/[\r\n\t]+/g, ' ').trim();
+            const email = document.getElementById('ai-email').value.trim();
+            const notes = document.getElementById('ai-notes').value.trim();
+            if (!name) { aiShow('ai-msg', 'Please type your name.'); document.getElementById('ai-name').focus(); return; }
+            if (!notes) { aiShow('ai-msg', 'Please describe your idea in the box.'); document.getElementById('ai-notes').focus(); return; }
+            const fileEl = document.getElementById('ai-file');
+            const f = fileEl.files && fileEl.files[0] ? fileEl.files[0] : null;
+            if (f) {
+                const ext = (f.name.split('.').pop() || '').toLowerCase();
+                if (['png', 'jpg', 'jpeg', 'webp', 'heic', 'heif', 'svg'].indexOf(ext) < 0) { fileEl.value = ''; aiShow('ai-msg', 'That file type is not allowed. Please use a photo or picture (JPG, PNG, WEBP, HEIC) or SVG.'); return; }
+                if (f.size > 30 * 1024 * 1024) { fileEl.value = ''; aiShow('ai-msg', 'That file is too big. The limit is 30 MB.'); return; }
+            }
+            aiBusy = true;
+            try { playThump(); } catch (x) {}
+            const btn = document.getElementById('ai-submit');
+            const label = btn.textContent;
+            btn.disabled = true; btn.textContent = 'SENDING...';
+            const pick = id => document.getElementById(id).value;
+            const orderId = 'WFL-' + Date.now().toString().slice(-6) + String(Math.floor(Math.random() * 100)).padStart(2, '0');
+            const manifest =
+`================================================================================
+WolfTechLabs // APP IDEA INQUIRY ${orderId}
+CLIENT: ${name} (${email})
+TYPE: APP IDEA (not a fabrication order)
+================================================================================
+KIND OF APP: ${pick('ai-kind')}
+WHO WILL USE IT: ${pick('ai-who')}
+WHERE IT SHOULD RUN: ${pick('ai-where')}
+HOW FAR ALONG: ${pick('ai-stage')}
+ROUGH BUDGET: ${pick('ai-budget')}
+WHEN NEEDED: ${pick('ai-when')}
+SKETCH OR PICTURE: ${f ? f.name + ' (link at the bottom of this email)' : 'None'}
+================================================================================
+WHAT IT SHOULD DO (client's words):
+${notes}
+================================================================================`;
+            try {
+                const payload = { subject: `[NEW INQUIRY] ${orderId} - ${name} (App idea)`, from_name: 'WolfTechLabs Inquiry Form', name: name, email: email, message: manifest };
+                let res, data;
+                if (GOOGLE_SCRIPT_URL) {
+                    const files = f ? [{ item: 1, name: f.name, data: await readFileB64(f) }] : [];
+                    res = await fetch(GOOGLE_SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ fillMs: Date.now() - PAGE_OPENED, files: files }, payload)) });
+                    data = await res.json();
+                    if (!res.ok || !data.ok) throw new Error('Send failed');
+                } else {
+                    res = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(Object.assign({ access_key: WEB3FORMS_KEY }, payload)) });
+                    data = await res.json();
+                    if (!res.ok || !data.success) throw new Error(data.message || 'Send failed');
+                }
+                document.getElementById('app-form').reset();
+                aiShow('ai-done', 'Thank you! We got your app idea. Your reference number is ' + orderId + '. We will email you back.');
+            } catch (err) {
+                aiShow('ai-msg', 'Your idea could not be sent. Please check your connection and try again.');
+            } finally {
+                aiBusy = false; btn.disabled = false; btn.textContent = label;
+            }
         }
 
         // Initialize on Load
